@@ -11,6 +11,7 @@ Aplicación web estática en español. Incluye la carcasa GBA LDN V1 original (S
 También puedes probar en un equipo que tenga Python: `python -m http.server 8000` desde esta carpeta y abrir http://localhost:8000. No abras `index.html` por `file://`: los navegadores restringen módulos y fetch locales.
 
 ## Uso
+- V1.3: perfil Artillery Sidewinder X2 de 300 × 300 × 400 mm, boquilla nominal 0,4 mm, filamento 1,75 mm; perfil personalizado y margen XY configurable (5 mm por lado por defecto). La validación utiliza la caja envolvente de cada STL, no la altura de la vista explosionada. La cama virtual muestra su rectángulo centrado. **Descargar STL centrado** traslada la pieza a XY central y Z=0 (origen frontal izquierdo supuesto); el laminador puede recolocarla. **Reducir para que quepa** escala proporcionalmente el STL seleccionado tras confirmar. No garantiza imprimibilidad ni compatibilidad de varias piezas juntas. El perfil se guarda localmente.
 - V1.2: modifica los parámetros mediante botones +/−, deslizadores o medidas numéricas. El dibujo 2D se actualiza inmediatamente. Pulsa **Actualizar 3D · base y tapa** para generar ambas piezas y descargarlas; no necesitas editar SCAD. Si falla WASM, se conserva el conjunto anterior. **Deshacer medidas** y **Restaurar medidas** cambian los parámetros; vuelve a actualizar 3D para aplicarlos a la malla.
 - **Redimensionar pieza seleccionada** modifica directamente un STL en X/Y/Z y exporta el STL binario sin OpenSCAD. También escala orificios y espesores; no sustituye el editor paramétrico. Deshacer escala recupera el último conjunto previo al escalado.
 - El proyecto carga la base y tapa originales automáticamente. Gira arrastrando, zoom con rueda o pellizco, muestra/oculta cada parte, cambia separación o selecciona cualquiera de las seis caras. Las medidas corresponden a la caja envolvente de las piezas visibles, incluida la separación de montaje. Las unidades STL no están codificadas; se asumen mm.
@@ -24,6 +25,7 @@ También puedes probar en un equipo que tenga Python: `python -m http.server 800
 - `index.html`, `style.css`: interfaz responsive.
 - `app.js`: controles, importación, parámetros y exportación.
 - `viewer.js`, `stl.js`: visor WebGL y lector STL.
+- `printer.js`: perfil, validación dimensional, cama virtual y exportación centrada.
 - `render-worker.js`: renderizado CAD con OpenSCAD WASM.
 - `models/`: modelos originales de la carcasa y notas de montaje.
 

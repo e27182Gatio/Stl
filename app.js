@@ -1,5 +1,6 @@
+import {initPrinter} from './printer.js?v=1.3';
 import {parseSTL} from './stl.js';import {Viewer} from './viewer.js?v=1.1';
-const $=id=>document.getElementById(id),status=s=>$('status').textContent=s,code=$('code');let viewer,parts=[],selected=-1,worker=null,originalCode='',isAssembly=false,sequence=0,editHistory=[],meshUndo=null;
+const $=id=>document.getElementById(id),status=s=>$('status').textContent=s,code=$('code');let viewer,parts=[],selected=-1,worker=null,originalCode='',isAssembly=false,sequence=0,editHistory=[],meshUndo=null,printerPanel=null;
 try{viewer=new Viewer($('canvas'));}catch(e){status(e.message);throw e;}
 const colors=[[.43,.78,.73],[.69,.64,.92],[.92,.65,.36],[.43,.66,.94]];
 const fields=[['W','Ancho',34,30,65,.5],['L','Largo',76,58,140,.5],['H','Altura base',13.5,11,30,.1],['wall','Pared',2,1.5,2.8,.1],['floor','Fondo',2,1.5,3,.1],['lid_t','Tapa',2.2,1.5,5,.1],['usb_w','USB-C',14,12,18,.5],['cable_w','Cable Link',6.5,4,12,.5]];
@@ -45,7 +46,7 @@ function renderBoth(){
  };run('base');
 }
 $('exportBoth').onclick=()=>{if(!isAssembly||parts.length!==2){status('Abre o genera un conjunto de base y tapa primero.');return;}for(const p of parts)download(p.buffer,p.name);};
-function syncMesh(){const p=parts[selected];for(const [i,k] of ['X','Y','Z'].entries()){const e=$('mesh'+k);if(e){e.disabled=!p;e.value=p?Number((p.max[i]-p.min[i]).toFixed(3)):'';}}}
+function syncMesh(){const p=parts[selected];for(const [i,k] of ['X','Y','Z'].entries()){const e=$('mesh'+k);if(e){e.disabled=!p;e.value=p?Number((p.max[i]-p.min[i]).toFixed(3)):'';}}if(printerPanel)printerPanel.update();}
 function scaledSTL(p,target){
  const dims=p.max.map((v,i)=>v-p.min[i]);if(target.some((v,i)=>!Number.isFinite(v)||v<=0||dims[i]<=0||v>10000))throw Error('Introduce dimensiones positivas válidas (hasta 10000 mm).');
  const f=target.map((v,i)=>v/dims[i]),n=p.triangles,buf=new ArrayBuffer(84+n*50),dv=new DataView(buf);dv.setUint32(80,n,true);
@@ -56,4 +57,6 @@ function scaledSTL(p,target){
 }
 $('scaleMesh').onclick=()=>{try{const p=parts[selected];if(!p)throw Error('Selecciona una pieza STL.');const target=['X','Y','Z'].map(k=>Number($('mesh'+k).value));const updated=entry(scaledSTL(p,target),p.name.replace(/\.stl$/i,'')+'_escala.stl');meshUndo={parts:parts.map(x=>({...x,offset:[...x.offset]})),assembly:isAssembly};const next=parts.slice();next[selected]=updated;const was=selected;setParts(next,isAssembly);selected=was;updateList();status('STL redimensionado. Se escalaron también paredes y orificios.');}catch(e){status(e.message);}};
 $('undoMesh').onclick=()=>{if(!meshUndo){status('No hay escalado para deshacer.');return;}const m=meshUndo;meshUndo=null;setParts(m.parts,m.assembly);status('Escalado deshecho.');};
+printerPanel=initPrinter({getState:()=>({parts,selected}),download,status,scale:target=>{if(worker)throw Error('Espera a que termine el renderizado.');['X','Y','Z'].forEach((k,i)=>$('mesh'+k).value=target[i]);$('scaleMesh').click();}});
+printerPanel.update();
 openOriginal(true);
