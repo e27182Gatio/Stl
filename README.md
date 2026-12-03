@@ -1,3 +1,40 @@
-# 3D Lab
+# 3D Lab — taller CAD en el navegador
 
-Taller CAD web para visualizar y editar la carcasa GBA LDN. Proyecto en preparación para GitHub Pages.
+Aplicación web estática en español. Incluye la carcasa GBA LDN V1 original (STL base, STL tapa y código SCAD). No necesita servidor de aplicación, cuentas adicionales ni API de IA.
+
+## Publicar en GitHub Pages
+1. El repositorio público del proyecto es [e27182Gatio/Stl](https://github.com/e27182Gatio/Stl).
+2. El código y los modelos están en la rama `main`.
+3. En **Settings → Pages → Build and deployment**, selecciona **Deploy from a branch**, `main`, `/ (root)` y guarda.
+4. Cuando GitHub termine, abre la URL que muestra Pages: normalmente `https://e27182gatio.github.io/Stl/`.
+
+También puedes probar en un equipo que tenga Python: `python -m http.server 8000` desde esta carpeta y abrir http://localhost:8000. No abras `index.html` por `file://`: los navegadores restringen módulos y fetch locales.
+
+## Uso
+- El proyecto carga la base y tapa originales automáticamente. Gira arrastrando, zoom con rueda o pellizco, muestra/oculta cada parte, cambia separación o vista superior. Las medidas corresponden a la caja envolvente de las piezas visibles, incluida la separación de montaje. Las unidades STL no están codificadas; se asumen mm.
+- Importa tus STL binarios/ASCII o un SCAD; el radio selecciona qué STL se descarga. El archivo exportado conserva sus coordenadas originales, no la separación visual.
+- Modifica medidas de la carcasa, pulsa **Aplicar al código**, luego **Render base** o **Render tapa**. Cada render genera una pieza nueva; exporta cada una antes de renderizar la siguiente.
+- Puedes escribir OpenSCAD desde cero, por ejemplo `difference(){cube([30,30,10]);translate([15,15,-1])cylinder(h=12,d=8,$fn=48);}` y pulsar **Render código**. No se admiten archivos auxiliares de include/import en esta versión.
+- Guardar local conserva el código, no los STL importados. Descarga el SCAD para respaldarlo.
+- El visor usa WebGL nativo. El motor OpenSCAD WASM (versión de paquete 1.2.0) se descarga de jsDelivr bajo demanda en un Worker; necesita red, WebAssembly y permisos de navegador. El código SCAD se procesa en memoria local, no se envía a un servidor de renderizado. Si falla el motor, podrás continuar usando el visor y exportar el SCAD para abrirlo en OpenSCAD Playground.
+
+## Archivos
+- `index.html`, `style.css`: interfaz responsive.
+- `app.js`: controles, importación, parámetros y exportación.
+- `viewer.js`, `stl.js`: visor WebGL y lector STL.
+- `render-worker.js`: renderizado CAD con OpenSCAD WASM.
+- `models/`: modelos originales de la carcasa y notas de montaje.
+
+## Alcance
+No es un editor CAD gráfico de croquis ni un servicio de IA. No repara mallas ni verifica automáticamente que un STL sea imprimible. El ajuste de la carcasa debe verificarse con componentes físicos. Los límites de los parámetros son orientativos: modificar una medida puede interferir con soportes y tornillos. El proyecto original usa una placa de 21 × 17,8 mm.
+
+## Dependencias y referencias
+- OpenSCAD WASM: https://github.com/openscad/openscad-wasm
+- Paquete precompilado (GPL-2.0-or-later): https://github.com/lorenzowritescode/openscad-wasm y https://www.npmjs.com/package/openscad-wasm-prebuilt. Se descarga de forma externa; no se redistribuye en este ZIP.
+- Alternativa para abrir SCAD: https://ochafik.com/openscad2/
+- Proyecto electrónico: https://github.com/GB-Link/GB-Link-Switch-LDN
+
+## Pruebas realizadas al entregar
+- Sintaxis de los cuatro módulos JavaScript validada con Node.js.
+- Lectura real de ambos STL con el lector del proyecto: base 34 × 76 × 13,5 mm (2044 triángulos), tapa 34 × 76 × 2,2 mm (988 triángulos).
+- El navegador del entorno de desarrollo bloqueó la navegación y la red externa; las interacciones visuales y el motor WASM no se verificaron de extremo a extremo. Tras publicar, comprueba el visor y el render de un cubo antes de editar la carcasa.

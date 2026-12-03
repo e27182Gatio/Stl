@@ -1,0 +1,10 @@
+GBA LDN — CASE V1 (mm)
+Para Seeed Studio XIAO ESP32-S3 estándar sin pines macho, con cables soldados directamente.
+Exterior montado: 34 x 76 x 15.7 mm. PCB nominal: 17.8 x 21 mm.
+Antenna FPC: zona trasera libre; admite antena nominal 37.4 x 17.5 mm en el suelo, orientar longitudinalmente y mantener alejada de los cables. Comprobar longitud real del coaxial antes de fijarla. No usar cinta metálica.
+Frontal USB-C: escotadura 14 mm de ancho, 10.3 mm de alto hasta tapa. Trasera cable: 6.5 x 6.5 mm hasta tapa. No es un conector Link rígido: es un montaje con cable flexible.
+Montaje: colocar placa sobre apoyos con USB-C al frontal; fijar con cinta aislante de doble cara fina o adhesivo no conductor en bordes, evitando pads. Pasar cable por escotadura trasera y fijarlo dentro con una brida o adhesivo flexible como alivio de tensión. Colocar antena y cerrar con 4 tornillos autorroscantes M2 x 8 mm de cabeza plana inferior (pan head), sin apretar en exceso. Orificios piloto 1.65 mm; verificar ajuste según impresora.
+Impresión: PETG o PLA, 0.20 mm de capa, boquilla 0.4 mm, 3 perímetros, 15–25% de relleno, sin soportes. Ambos STL ya orientados en cama. No escalar. Base y tapa separadas.
+Fuente de dimensiones: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/ y https://www.seeedstudio.com/2-4GHz-FPC-Antenna-1-16dBi-for-XIAO-ESP32S3-p-6440.html
+Proyecto electrónico: https://github.com/GB-Link/GB-Link-Switch-LDN
+Validación geométrica: ambas mallas cerradas, orientación coherente y un cuerpo conectado. No se ha realizado impresión ni prueba de ajuste con componentes reales; comprobar enchufe USB, diámetro del cable y espesor de soldadura. El diseño SCAD permite modificar medidas.
